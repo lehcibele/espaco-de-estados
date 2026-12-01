@@ -42,6 +42,15 @@ def carregar():
     q = TODAS[st.session_state.f_lista]["questoes"][st.session_state.f_q]
     for c in CAMPOS:
         st.session_state[f"f_{c}"] = q["spec"][c]
+        st.session_state[f"d_{c}"] = q["spec"][c]
+
+def restaurar():
+    ss = st.session_state
+    for c in CAMPOS:
+        if f"f_{c}" in ss:
+            ss[f"d_{c}"] = ss[f"f_{c}"]
+        elif f"d_{c}" in ss:
+            ss[f"f_{c}"] = ss[f"d_{c}"]
 
 
 def trocar_lista():
@@ -53,6 +62,8 @@ if "f_lista" not in st.session_state:
     st.session_state.f_lista = 0
     st.session_state.f_q = 0
     carregar()
+
+restaurar()
 
 # ------------------------------------------------------------------ cabeçalho
 c_logo, c_txt = st.columns([1, 6], vertical_alignment="center")
